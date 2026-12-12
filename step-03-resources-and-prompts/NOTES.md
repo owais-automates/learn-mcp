@@ -98,9 +98,9 @@ npm run deploy      # cf deploy
 | Local notification test | with a `subscriptions/listen` stream open, the create produced `notifications/resources/list_changed`, the delete produced another, and the stream was acknowledged first |
 | Live `POST https://learn-mcp-step-03.owais-automates.workers.dev/mcp` | the same eight checks: four tools, `note://{id}` in `resources/templates/list`, the note listed and read as markdown, the missing-note error, the prompt listed and filled with and without a tag, the note deleted and no notes left |
 | Worker | `learn-mcp-step-03`, upload 761.22 KiB, startup 50 ms, binding `env.NOTES` (`a8d7e4d2c18b41c4a5d426db8dd175f8`), version `8649c6fe-cd30-40c9-9d33-3707a6f0f00a` |
-| Live state after the test | `list_notes` returns `{"notes":[],"count":0}`, so the namespace holds no test data |
-| Claude | pending: attach a note as a resource and run the prompt, screenshot as `claude.png` |
-| ChatGPT | pending: same check, or record how ChatGPT shows resources and prompts today in `chatgpt.png` |
+| Live state after the test | Empty. A note made during the client check (`bf3a196d-…`) stayed visible in `list_notes` on one Worker copy after `get_note` and `delete_note` on another reported it gone — KV's eventual consistency again — and the list converged to `{"notes":[],"count":0}` on a later check. |
+| Claude | `claude.png` — "Show me the resources this connector offers and attach the Karachi Foods note…" showed **Used 2 tools, loaded tools** → **Searched available tools: list MCP resources and read resource link**, **Listing resources**, **Reading resource**. Claude reported that **the connector's resource list came back empty**, then read the note directly at `note://a2b88b40-…` and loaded it into the chat: "Ali from Karachi Foods wants the price list on Friday, 18 December 2026", titled "Price list for Ali (Karachi Foods)", tagged `pricing`. The URI worked even though the client's list did not show it. |
+| ChatGPT | `chatgpt.png` — the pricing check returned a **Connector capabilities** table listing `list_notes`, `get_note`, `create_note`, `delete_note` (alongside `greet` and `get_time` from the chat environment), a **Karachi Foods — Price List** card tagged `pricing` with the original note text, "Friday, December 18, 2026" and "Contact: Ali", plus a green **Note content included in conversation** badge. ChatGPT said it could not attach the saved note as a separate conversation attachment, and showed no separate prompt menu. |
 
 ## Decisions and deviations (and why)
 
@@ -111,6 +111,7 @@ npm run deploy      # cf deploy
 - **The resource list stops at 200 notes.** `resources/list` has no cursor of this server's own, KV pages at 1000 keys, and a smaller cap keeps the response inside a model's context. The template still reads any note by ID, which is why templates exist.
 - **The resource parse-rechecks KV values** with the same Zod schema that wrote them, as the tools do: storage is not a schema.
 - **The subscription needs the modern envelope.** The first attempts failed with `400`/`-32601` because `subscriptions/listen` is a 2026-only method: it needs the `MCP-Protocol-Version` header, the `Mcp-Method` header and `_meta` in `params`, all three naming `2026-07-28`. The tools keep working over the legacy stateless path, which is why the notification test is the only place this shows up.
+- **KV's eventual consistency was visible with real clients, not just in theory.** After the users' `delete_note`, one Worker copy answered `get_note` with "No note has the ID" while another copy's `list_notes` still showed the note. Re-reading after a while gave an empty list. The data is in KV, not in the Worker, so a stale answer is a cache view and not lost state — one more reason not to keep it in memory.
 
 ## Connecting the clients
 
