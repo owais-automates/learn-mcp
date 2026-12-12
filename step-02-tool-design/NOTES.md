@@ -67,8 +67,9 @@ npm run deploy      # cf deploy
 | Local `POST http://localhost:5173/mcp` | `tools/list` → `["list_notes","get_note","create_note","delete_note"]`; create → list → get → delete all worked; missing ID returned `isError: true` |
 | Live `POST https://learn-mcp-step-02.owais-automates.workers.dev/mcp` | same four tools; created `Call with Karachi Foods` (`…675e13166ecc`-style UUID), listed it as a summary with no body, read the full note back, got the recoverable error for an unknown UUID, deleted it, 0 notes left |
 | Worker | `learn-mcp-step-02`, upload 751 KiB, startup 114 ms, binding `env.NOTES` (`9b56e43ae7224ede96855a03bafdfdd6`) |
-| Claude | `claude.png` — _pending: added after the connector test_ |
-| ChatGPT | `chatgpt.png` — _pending: added after the connector test_ |
+| Claude | `claude.png` — "Loaded tools, used Owais-automates MCP integration"; searched available tools for **create_note** and called **Create note** `Karachi Foods - price list for Ali`. A later turn searched **delete_note**, and the reply ended "You have no notes left." |
+| ChatGPT | `chatgpt.png` — prompt 3, **Read note details** (`get_note`), returning the saved note card with the original text and its fields. Prompt 1 showed "Recorded Karachi Foods price list follow-up" and a **Note saved** badge. |
+| Live state after the connector test | `list_notes` returns `{"notes":[],"count":0}`: the note Claude created was the note Claude then deleted, so the namespace holds no test data |
 
 ## Decisions and deviations (and why)
 
@@ -85,8 +86,10 @@ npm run deploy      # cf deploy
 
 The server URL to add is the line at the top of this file.
 
-- **Claude:** Customize → Connectors → add a custom connector with that URL. The Free plan allows **one** custom connector, so remove the step 1 connector first.
+- **Claude:** Customize → Connectors → add a custom connector with that URL. The card in `claude.png` is called "Owais-automates MCP". The Free plan allows **one** custom connector, so the step 1 connector was removed first; "Add custom connector" stays greyed out until no other custom connector is left.
 - **ChatGPT:** Settings → Connectors (Plugins, formerly developer mode) → add a custom MCP server with that URL.
+
+Ten screenshots were taken, one per prompt per client; the two committed here are the clearest evidence of tool selection.
 
 Five prompts to check tool selection, worded the way a user would:
 
