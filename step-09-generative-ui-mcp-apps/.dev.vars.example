@@ -1,0 +1,22 @@
+# Copy this file to .dev.vars and fill in real values. .dev.vars is
+# git-ignored: never commit real secrets.
+
+# Signs the OAuth tokens. Generate a fresh one per step:
+#   openssl rand -base64 32   (or any 32-byte random value)
+BETTER_AUTH_SECRET=
+
+# The Neon connection string for the step-09-dev branch, as the owner role.
+# Migrations and the seed script use it.
+DATABASE_URL=postgresql://user:password@host.neon.tech/neondb?sslmode=require
+
+# The Neon connection string for the step-09 (production) branch, as the
+# owner role. Only the migration scripts use it, never the Worker.
+PROD_DATABASE_URL=postgresql://user:password@host.neon.tech/neondb?sslmode=require
+
+# The password of the mcp_connector role (set with
+# `npm run db:connector-password`).
+CONNECTOR_PASSWORD=
+
+# The step-09-dev branch as mcp_connector: what the Worker uses locally and
+# in tests, so row-level security applies there too.
+WORKER_DATABASE_URL=postgresql://mcp_connector:password@host.neon.tech/neondb?sslmode=require
