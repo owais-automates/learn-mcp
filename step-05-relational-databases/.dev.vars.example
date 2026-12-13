@@ -1,0 +1,10 @@
+# Copy this file to .dev.vars and fill in real values. .dev.vars is
+# git-ignored: never commit real secrets.
+
+# Signs the OAuth tokens. Generate a fresh one per step:
+#   openssl rand -base64 32   (or any 32-byte random value)
+BETTER_AUTH_SECRET=
+
+# The Neon connection string for this step's branch (console.neon.tech ->
+# your project -> Connect). Keep channel_binding out; pg does not need it.
+DATABASE_URL=postgresql://user:password@host.neon.tech/neondb?sslmode=require
