@@ -1,0 +1,74 @@
+{
+	"model": "@cf/baai/bge-m3",
+	"threshold": 0.45,
+	"minimums": {
+		"foundInTop3": 10,
+		"correctAbstentions": 2
+	},
+	"testMinimums": {
+		"foundInTop3": 8,
+		"correctAbstentions": 1
+	},
+	"questions": [
+		{
+			"company": "shared",
+			"question": "Can I give a 10% discount without asking anyone?",
+			"expect": { "documentId": "sales-policy", "line": 1 }
+		},
+		{
+			"company": "shared",
+			"question": "How big a discount can I give before an admin has to approve it?",
+			"expect": { "documentId": "sales-policy", "line": 2 }
+		},
+		{
+			"company": "shared",
+			"question": "A customer opened the box and wants to return it after five days - can I take it back?",
+			"expect": { "documentId": "sales-policy", "line": 4 }
+		},
+		{
+			"company": "shared",
+			"question": "What happens if a delivery arrives damaged?",
+			"expect": { "documentId": "sales-policy", "line": 6 }
+		},
+		{
+			"company": "shared",
+			"question": "How long does a customer need to buy from us before they get credit terms?",
+			"expect": { "documentId": "sales-policy", "line": 8 }
+		},
+		{
+			"company": "shared",
+			"question": "What is the airspeed of an unladen swallow?",
+			"expect": "abstain"
+		},
+		{
+			"company": "enterprise",
+			"question": "Can I approve a 15% discount myself?",
+			"expect": { "documentId": "sales-policy", "line": 2 }
+		},
+		{
+			"company": "enterprise",
+			"question": "What is the biggest discount I can ever give?",
+			"expect": { "documentId": "sales-policy", "line": 3 }
+		},
+		{
+			"company": "enterprise",
+			"question": "Someone wants to return an opened item after ten days - is that allowed?",
+			"expect": { "documentId": "sales-policy", "line": 4 }
+		},
+		{
+			"company": "enterprise",
+			"question": "How long do I have to return an unopened item?",
+			"expect": { "documentId": "sales-policy", "line": 5 }
+		},
+		{
+			"company": "enterprise",
+			"question": "When does a customer get net 45 credit terms?",
+			"expect": { "documentId": "sales-policy", "line": 8 }
+		},
+		{
+			"company": "enterprise",
+			"question": "Who won the 1994 football world cup?",
+			"expect": "abstain"
+		}
+	]
+}
